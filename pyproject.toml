@@ -1,0 +1,15 @@
+[project]
+name = "prediction-markets-data-pipeline"
+version = "0.1.0"
+description = "Modular WebSocket data ingestion pipeline for prediction market platforms (Kalshi, Polymarket)"
+readme = "README.md"
+authors = [
+    { name = "ucarberkin", email = "ucarberkin@uchicago.edu" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+s3 = ["boto3>=1.26.0"]
+dev = ["pytest>=7.0.0"]
+

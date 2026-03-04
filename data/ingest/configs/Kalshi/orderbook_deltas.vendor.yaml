@@ -1,0 +1,24 @@
+version: 1
+vendor: KALSHI
+dataset: ORDERBOOK_DELTAS
+
+frame_map:
+  symbol: "msg.market_ticker"
+  price: "msg.price_dollars"
+  size_delta: "msg.delta"
+  side: "msg.side"
+  event_time: "msg.ts"     # may not always be included; fallback: client's receive time
+  seq: "seq"
+  venue: "const:KALSHI"
+
+timestamp_scale: "s"
+
+subscribe_template:
+  type: "subscribe"
+  channel: "orderbook_delta"
+  market_tickers: []
+
+resume_template:
+  type: "resume"
+  channel: "orderbook_delta"
+  cursor: "__CURSOR__"

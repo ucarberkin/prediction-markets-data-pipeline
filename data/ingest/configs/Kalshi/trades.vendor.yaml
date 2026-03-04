@@ -1,0 +1,41 @@
+version: 1
+vendor: KALSHI
+dataset: TRADES
+
+frame_map:
+  wrapper_type: "type"              # we use this to detect trade vs heartbeat vs others
+  message: "msg"                    # base object to read contained fields from
+  symbol: "msg.market_ticker"
+  price_yes: "msg.yes_price_dollars"
+  price_no: "msg.no_price_dollars"
+  side: "msg.taker_side"            # "yes" or "no"
+  size: "msg.count"
+  event_time: "msg.ts"
+  seq: "seq"
+  venue: "const:KALSHI"
+
+timestamp_scale: "s"
+
+subscribe_template:
+  type: "subscribe"
+  channel: "orderbook_delta"   # Kalshi streams trades on same WS channel; this may vary by your environment
+  market_tickers: []           # connector fills symbols here
+
+resume_template:
+  type: "resume"
+  channel: "orderbook_delta"
+  cursor: "__CURSOR__"
+
+heartbeat:
+  field: "type"
+  values: ["heartbeat","ping","pong"]
+
+required_fields:
+  - symbol
+  - size
+  - event_time
+  - side
+  - seq
+
+id_fields_anyof:
+  - [seq]
